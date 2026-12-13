@@ -1,15 +1,11 @@
 class Solution:
     def maxProduct(self, nums: List[int]) -> int:
-        mx = 0
-        mx2 = 0
+        nums.sort()
+        n = len(nums)
 
-        for x in nums:
-            v = abs(x)
+        a = nums[0]
+        b = nums[1]
+        c = nums[n-2]
+        d = nums[n-1]
 
-            if v > mx:
-                mx2 = mx
-                mx = v
-            elif v > mx2:
-                mx2 = v
-
-        return mx * mx2 * 100000
+        return max(a*b*100000, c*d*100000, -a*d*100000)
